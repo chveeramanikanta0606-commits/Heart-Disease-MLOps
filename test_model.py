@@ -1,4 +1,3 @@
-
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -28,4 +27,3 @@ def test_model_accuracy():
 
     print("Accuracy:", accuracy)
     assert accuracy >= 0.50
-```
