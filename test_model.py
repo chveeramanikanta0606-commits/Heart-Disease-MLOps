@@ -1,32 +1,31 @@
-
+```python
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 
-df = pd.read_csv("set4_heart_disease.csv")
+def test_model_accuracy():
+    df = pd.read_csv("set4_heart_disease.csv")
+    X = df.drop("heart_disease", axis=1)
+    y = df["heart_disease"]
+    X = pd.get_dummies(X)
+    X = X.fillna(0)
 
-X = df.drop("heart_disease", axis=1)
-y = df["heart_disease"]
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
 
-X = pd.get_dummies(X)
-X = X.fillna(0)
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(X_train)
+    X_test = scaler.transform(X_test)
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+    model = LogisticRegression(max_iter=1000)
+    model.fit(X_train, y_train)
 
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
+    pred = model.predict(X_test)
+    accuracy = accuracy_score(y_test, pred)
 
-model = LogisticRegression(max_iter=1000)
-model.fit(X_train, y_train)
-
-pred = model.predict(X_test)
-accuracy = accuracy_score(y_test, pred)
-
-print("Accuracy:", accuracy)
-
-assert accuracy >= 0.50
+    print("Accuracy:", accuracy)
+    assert accuracy >= 0.50
+```
